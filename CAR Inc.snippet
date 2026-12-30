@@ -1,0 +1,12 @@
+#!name=神州租车去广告
+#!desc=移除开屏广告、首页弹窗、推荐瀑布流、轮播推广及我的页推广模块
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+
+hostname = apiproxy.zuche.com
+
+host, lcweb.zuche.com, reject
+host, dualstack-logs.amap.com, reject
+
+^https:\/\/apiproxy\.zuche\.com\/(resource\/common\/refreshKey|resource\/cardes\/toufang\/marketing\/v\d+|resource\/carrctapi\/(home\/(newUserPopup|carlifeTile|topOrderModelList)\/v\d+|homeButton\/couponTips\/v\d+|homeBookCardButton\/smartDriveTips\/v\d+|order\/(homeFeed|smartDriveHomeFeed)\/v\d+|earlybird\/suspension\/packet\/v\d+|bi\/sendBiMsg\/v\d+)|action\/carrctapi\/brand\/area\/advertising\/v\d+|resource\/cucapi\/app\/(base\/homePagePopup|nps\/homePagePop|goods\/marketing)) url script-request-body https://raw.githubusercontent.com/xingjiu29/CAR-Inc./refs/heads/main/CAR%20Inc.js
+^https:\/\/apiproxy\.zuche\.com\/(resource\/common\/refreshKey|resource\/carrctapi\/(order\/homeCommonTips\/v\d+|home\/(quickLink|theme)\/v\d+|account\/commonService\/v\d+|homeTabInfo\/v\d+)|action\/carrctapi\/(order\/hometab\/v\d+|account\/personal\/Info\/v\d+)) url script-response-body https://raw.githubusercontent.com/xingjiu29/CAR-Inc./refs/heads/main/CAR%20Inc.js
