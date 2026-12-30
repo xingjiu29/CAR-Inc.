@@ -1,0 +1,20 @@
+#!name = 神州租车去广告
+#!desc = 移除神州租车开屏广告、首页弹窗、推荐瀑布流、轮播推广、角标及我的页推广模块
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!icon =
+#!loon_version = 3.5.3(1014)
+
+[Rule]
+DOMAIN, lcweb.zuche.com, REJECT
+DOMAIN, dualstack-logs.amap.com, REJECT
+
+[Rewrite]
+^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/bi\/sendBiMsg\/v1 reject-200
+
+[Script]
+http-request ^https:\/\/apiproxy\.zuche\.com\/resource\/common\/refreshKey script-path=https://raw.githubusercontent.com/xingjiu29/CAR-Inc./refs/heads/main/CAR%20Inc.js, requires-body=true, timeout=10, tag=神州租车密钥对齐
+http-response ^https:\/\/apiproxy\.zuche\.com\/(resource\/common\/refreshKey|resource\/cardes\/toufang\/marketing\/v\d+|resource\/carrctapi\/(home\/(newUserPopup|carlifeTile|topOrderModelList|quickLink|theme)\/v\d+|homeButton\/couponTips\/v\d+|homeBookCardButton\/smartDriveTips\/v\d+|order\/(homeFeed|smartDriveHomeFeed|homeCommonTips)\/v\d+|earlybird\/suspension\/packet\/v\d+|account\/commonService\/v\d+|homeTabInfo\/v\d+)|action\/carrctapi\/(brand\/area\/advertising\/v\d+|order\/hometab\/v\d+|account\/personal\/Info\/v\d+)|resource\/caradsapi\/home\/topTips\/v\d+|resource\/cucapi\/app\/(base\/homePagePopup|nps\/homePagePop|goods\/marketing)) script-path=https://raw.githubusercontent.com/xingjiu29/CAR-Inc./refs/heads/main/CAR%20Inc.js, requires-body=true, timeout=10, tag=神州租车去广告
+
+[MitM]
+hostname = apiproxy.zuche.com
